@@ -1,0 +1,29 @@
+# Virtual environment
+venv/
+
+# Results and generated figures
+results/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pandas / matplotlib outputs
+*.csv
+*.png
+
+# macOS
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Misc
+*.egg-info/
+*.sqlite3
+*.log
