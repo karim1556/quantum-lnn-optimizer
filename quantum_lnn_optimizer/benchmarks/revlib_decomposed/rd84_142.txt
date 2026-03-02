@@ -1,0 +1,125 @@
+#Written by RCViewer+ (RCViewer+ is a viewer/analyzer for quantum and reversible circuits)
+#See http://ceit.aut.ac.ir/QDA/RCV.htm for more details
+.version 1.0
+.numvars 15
+.variables a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+.inputs a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+.outputs a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+.constants ---------------
+.garbage ---------------
+.begin
+
+v a2 a9
+v a1 a9
+t2 a1 a2
+v+ a2 a9
+t2 a1 a2
+t2 a1 a2
+v a9 a10
+v a3 a10
+t2 a3 a9
+v+ a9 a10
+t2 a3 a9
+v a3 a9
+v a2 a9
+t2 a2 a3
+v+ a3 a9
+t2 a2 a3
+t2 a2 a3
+v a10 a11
+v a4 a11
+t2 a4 a10
+v+ a10 a11
+t2 a4 a10
+v a9 a10
+v a4 a10
+t2 a4 a9
+v+ a9 a10
+t2 a4 a9
+v a4 a9
+v a3 a9
+t2 a3 a4
+v+ a4 a9
+t2 a3 a4
+t2 a3 a4
+v a11 a12
+v a5 a12
+t2 a5 a11
+v+ a11 a12
+t2 a5 a11
+v a10 a11
+v a5 a11
+t2 a5 a10
+v+ a10 a11
+t2 a5 a10
+v a9 a10
+v a5 a10
+t2 a5 a9
+v+ a9 a10
+t2 a5 a9
+v a5 a9
+v a4 a9
+t2 a4 a5
+v+ a5 a9
+t2 a4 a5
+t2 a4 a5
+v a12 a13
+v a6 a13
+t2 a6 a12
+v+ a12 a13
+t2 a6 a12
+v a10 a11
+v a6 a11
+t2 a6 a10
+v+ a10 a11
+t2 a6 a10
+v a9 a10
+v a6 a10
+t2 a6 a9
+v+ a9 a10
+t2 a6 a9
+v a6 a9
+v a5 a9
+t2 a5 a6
+v+ a6 a9
+t2 a5 a6
+t2 a5 a6
+v a13 a14
+v a7 a14
+t2 a7 a13
+v+ a13 a14
+t2 a7 a13
+v a10 a11
+v a7 a11
+t2 a7 a10
+v+ a10 a11
+t2 a7 a10
+v a9 a10
+v a7 a10
+t2 a7 a9
+v+ a9 a10
+t2 a7 a9
+v a7 a9
+v a6 a9
+t2 a6 a7
+v+ a7 a9
+t2 a6 a7
+t2 a6 a7
+v a14 a15
+v a8 a15
+t2 a8 a14
+v+ a14 a15
+t2 a8 a14
+v a10 a11
+v a8 a11
+t2 a8 a10
+v+ a10 a11
+t2 a8 a10
+v a8 a9
+v a7 a9
+t2 a7 a8
+v+ a8 a9
+t2 a7 a8
+t2 a7 a8
+
+.end

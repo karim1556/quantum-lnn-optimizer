@@ -1,0 +1,36 @@
+.numvars 8
+.variables a1 a2 a3 a4 a5 a6 a7 a8 
+.inputs a1 a2 a3 a4 a5 a6 a7 a8
+.outputs  a1 a2 a3 a4 a5 a6 a7 a8
+.constants --------
+.garbage --------
+.begin
+t2 a2 a1
+t2 a3 a2
+t2 a4 a3
+t2 a5 a4
+t2 a6 a5
+t2 a7 a6
+t2 a8 a7
+t2 a3 a1
+t2 a4 a2
+t2 a5 a3
+t2 a6 a4
+t2 a7 a5
+t2 a8 a6
+t2 a4 a1
+t2 a5 a2
+t2 a6 a3
+t2 a7 a4
+t2 a8 a5
+t2 a5 a1
+t2 a6 a2
+t2 a7 a3
+t2 a8 a4
+t2 a6 a1
+t2 a7 a2
+t2 a8 a3
+t2 a7 a1
+t2 a8 a2
+t2 a8 a1
+.end

@@ -1,0 +1,27 @@
+#Written by RCViewer+ (RCViewer+ is a viewer/analyzer for quantum and reversible circuits)
+#See http://ceit.aut.ac.ir/QDA/RCV.htm for more details
+.version 1.0
+.numvars 3
+.variables a1 a2 a3
+.inputs a1 a2 a3
+.outputs a1 a2 a3
+.constants ---
+.garbage ---
+.begin
+
+t1 a3
+t2 a1 a3
+t2 a3 a2
+v a2 a1
+v a3 a1
+t2 a3 a2
+v+ a2 a1
+t2 a3 a2
+v a2 a3
+v a1 a3
+t2 a1 a2
+v+ a2 a3
+t2 a1 a2
+t2 a2 a3
+
+.end
