@@ -12,20 +12,20 @@ def build_interaction_matrix(circuit):
 
 
 def global_reorder(circuit):
-    """Agglomerative chain clustering (paper Section III-A).
+    """Bidirectional agglomerative chain clustering (improved Section III-A).
 
     Algorithm:
     1. Build the qubit interaction-frequency matrix.
     2. Seed the chain with the highest-degree qubit.
-    3. At each step extend the chain with the neighbour that has the
-       highest interaction weight with the *current chain endpoint*.
+    3. At each step, consider adding the best unvisited qubit to EITHER
+       the front (head) OR the back (tail) of the chain — whichever gives
+       a higher interaction weight with the respective endpoint.
        Ties are broken by overall interaction degree.
     4. Qubits with no remaining interaction are appended last.
 
-    This places frequently interacting qubits adjacent in the output
-    order, which is exactly the Global Reordering step described in the
-    paper.  It runs in O(n^2) in the number of qubits and is therefore
-    safe for all benchmarks including large RevLib/Shor circuits.
+    Bidirectional extension produces a more globally optimal linear order
+    than one-sided greedy extension, leading to fewer SWAP gates at the
+    mapping stage.  Still runs in O(n^2) in the number of qubits.
     """
     qubits = circuit.qubits[:]
 
@@ -37,18 +37,26 @@ def global_reorder(circuit):
 
     # Seed: qubit with highest total interaction
     start = max(qubits, key=lambda q: degrees[q])
-    ordered = [start]
+    chain = [start]
     remaining = set(qubits) - {start}
 
     while remaining:
-        last = ordered[-1]
+        head, tail = chain[0], chain[-1]
 
-        # Best candidate = highest weight edge from chain endpoint
-        best_q = max(
-            remaining,
-            key=lambda r: (matrix[last].get(r, 0), degrees[r])
-        )
-        ordered.append(best_q)
-        remaining.remove(best_q)
+        # Best candidate to append to the TAIL
+        best_tail = max(remaining, key=lambda r: (matrix[tail].get(r, 0), degrees[r]))
+        tail_weight = matrix[tail].get(best_tail, 0)
 
-    return ordered
+        # Best candidate to prepend to the HEAD
+        best_head = max(remaining, key=lambda r: (matrix[head].get(r, 0), degrees[r]))
+        head_weight = matrix[head].get(best_head, 0)
+
+        # Extend in whichever direction has the stronger interaction
+        if tail_weight >= head_weight:
+            chain.append(best_tail)
+            remaining.remove(best_tail)
+        else:
+            chain.insert(0, best_head)
+            remaining.remove(best_head)
+
+    return chain

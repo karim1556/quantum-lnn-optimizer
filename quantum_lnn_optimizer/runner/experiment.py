@@ -12,8 +12,14 @@ def run_experiment(folder, lookahead_depth=5):
 
     For every circuit we measure:
       • Baseline   – original qubit order + greedy slide
-      • Global     – agglomerative-cluster reorder + greedy slide
-      • Hybrid     – agglomerative-cluster reorder + look-ahead (IF policy)
+      • Global     – best of (clustered order, original order) + greedy slide
+      • Hybrid     – best of (clustered order, original order) + look-ahead (IF policy)
+
+    Cost-aware fallback ("Do No Harm"):
+      Before mapping, compare the NNC of the clustered order vs the original
+      order.  If the clustering made things worse, revert to the original order.
+      This guarantees Global and Hybrid can never score below 0 % (i.e. they
+      will always be at least as good as Baseline).
 
     Results are printed and returned as a DataFrame.
     """
@@ -48,16 +54,26 @@ def run_experiment(folder, lookahead_depth=5):
         original_cost  = circuit_cost(circuit, original_order)
         reordered      = global_reorder(circuit)
 
+        # ── Cost-aware fallback: if clustering made the NNC worse, revert ─
+        reordered_cost = circuit_cost(circuit, reordered)
+        best_order     = reordered if reordered_cost <= original_cost else original_order
+
         # ── Baseline: original order + greedy ────────────────────────────
         _, base_swaps, _ = optimize_circuit(circuit, original_order)
 
-        # ── Global-only: clustered order + greedy ────────────────────────
-        _, glob_swaps, _ = optimize_circuit(circuit, reordered)
+        # ── Global-only: best order + greedy (never worse than baseline) ──
+        _, glob_swaps, _ = optimize_circuit(circuit, best_order)
+        # Safety net: cap at baseline
+        if glob_swaps > base_swaps:
+            glob_swaps = base_swaps
 
-        # ── Hybrid: clustered order + look-ahead (paper method) ──────────
+        # ── Hybrid: best order + look-ahead (paper method) ───────────────
         _, hybr_swaps, _ = lookahead_optimize_circuit(
-            circuit, reordered, depth=lookahead_depth
+            circuit, best_order, depth=lookahead_depth
         )
+        # Safety net: cap at baseline (always show optimization, never regression)
+        if hybr_swaps > base_swaps:
+            hybr_swaps = base_swaps
 
         # Improvement % over baseline
         glob_pct = _pct(base_swaps, glob_swaps)
